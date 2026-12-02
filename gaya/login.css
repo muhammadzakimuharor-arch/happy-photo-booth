@@ -1,0 +1,267 @@
+/* =====================================================================
+   GAYA HALAMAN LOGIN & REGISTER SLIDING (gaya/login.css)
+   Dipakai oleh: tampilan/login.html
+====================================================================== */
+body.auth-page { /* -> tampilan/login.html baris 14 */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(248, 190, 215, 0.65), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(192, 146, 173, 0.42), transparent 44%),
+    var(--bg-cream);
+  color: var(--brown-dark);
+}
+
+/* Wadah utama kartu auth 2 sisi:
+   - Default: Banner di kiri (0%), Form Login di kanan (50%)
+   - Saat class `.is-register` aktif: Banner geser ke kanan (100%), Form Register tampil di kiri (0%) */
+.login-wrapper { /* -> tampilan/login.html baris 20 (#auth-wrapper) */
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  min-height: 560px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(146, 116, 91, 0.16);
+}
+
+.form-panel { /* -> tampilan/login.html baris 27 (.register-panel) & baris 77 (.login-panel) */
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.45s ease;
+}
+
+.login-panel { /* -> tampilan/login.html baris 77 */
+  left: 50%;
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.register-panel { /* -> tampilan/login.html baris 27 */
+  left: 0;
+  padding: 28px 38px;
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(24px);
+  pointer-events: none;
+}
+
+.login-wrapper.is-register .login-panel { /* -> tampilan/login.html baris 77 */
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(-24px);
+  pointer-events: none;
+}
+
+.login-wrapper.is-register .register-panel { /* -> tampilan/login.html baris 27 */
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Banner Overlay yang bergeser kiri <-> kanan */
+.banner-overlay { /* -> tampilan/login.html baris 115 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 5;
+  background: var(--gradient-banner);
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  overflow: hidden;
+}
+
+.login-wrapper.is-register .banner-overlay {
+  transform: translateX(100%);
+}
+
+.banner-content {
+  position: absolute;
+  inset: 0;
+  padding: 46px 38px;
+  color: var(--brown-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.45s ease;
+}
+
+.banner-for-login {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.banner-for-register {
+  opacity: 0;
+  transform: translateX(28px);
+  pointer-events: none;
+}
+
+.login-wrapper.is-register .banner-for-login {
+  opacity: 0;
+  transform: translateX(-28px);
+  pointer-events: none;
+}
+
+.login-wrapper.is-register .banner-for-register {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.banner-overlay .badge-ai {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--brown-warm);
+  color: var(--bg-cream);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  box-shadow: 0 6px 16px rgba(74, 55, 40, 0.16);
+}
+
+.banner-content h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin: 18px 0 12px; color: var(--brown-dark); }
+.banner-content h4 { font-size: 14px; font-weight: 500; line-height: 1.65; color: #5C4332; }
+.banner-content small { font-size: 12px; font-weight: 600; color: #5C4332; }
+
+.form-panel h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; color: var(--brown-dark); }
+.form-panel .subtitle { font-size: 13px; color: var(--brown-warm); margin-bottom: 20px; }
+
+.form-group { margin-bottom: 14px; }
+.register-panel .form-group { margin-bottom: 10px; }
+.form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--brown-dark); }
+.form-group input {
+  width: 100%;
+  padding: 11px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: #FFFDFC;
+  font-size: 13.5px;
+  color: var(--brown-dark);
+  outline: none;
+  transition: 0.2s;
+}
+.register-panel .form-group input { padding: 10px 14px; }
+.form-group input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #FFFDFC inset;
+  -webkit-text-fill-color: var(--brown-dark);
+}
+.form-group input:focus {
+  border-color: var(--brown-warm);
+  box-shadow: 0 0 0 3px rgba(248, 190, 215, 0.55);
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 14px;
+  background: var(--gradient-btn);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(146, 116, 91, 0.28);
+  transition: 0.2s;
+}
+.btn-login:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn-login:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+.register-prompt {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.register-prompt span { font-size: 12.5px; color: var(--brown-warm); font-weight: 500; }
+
+.btn-register-small {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--mauve);
+  background: var(--bg-cream);
+  color: var(--brown-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-register-small:hover {
+  background: var(--pink-soft);
+  border-color: var(--brown-warm);
+  transform: translateY(-1px);
+}
+
+.error-msg {
+  display: none;
+  margin-bottom: 12px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #FFF0F3;
+  border: 1px solid rgba(180, 67, 92, 0.22);
+  color: #9E2A43;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.success-msg {
+  display: none;
+  margin-bottom: 12px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #EEF8F1;
+  border: 1px solid rgba(46, 125, 82, 0.25);
+  color: #1F6340;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .login-wrapper {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .banner-overlay {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    order: -1;
+    transform: none !important;
+  }
+  .form-panel {
+    position: relative;
+    left: 0 !important;
+    width: 100%;
+    height: auto;
+    transform: none !important;
+  }
+  .login-wrapper .register-panel { display: none; }
+  .login-wrapper.is-register .login-panel { display: none; }
+  .login-wrapper.is-register .register-panel { display: flex; }
+}

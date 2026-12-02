@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Pelanggan — Happy Photo Booth</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- CSS: gaya/tema.css (palet warna :root baris 6-30) & gaya/dashboard_user.css (gaya studio pelanggan) -->
+  <link rel="stylesheet" href="../gaya/tema.css" />
+  <link rel="stylesheet" href="../gaya/dashboard_user.css" />
+</head>
+<!-- CSS: gaya/dashboard_user.css baris 5 (body.user-page) -->
+<body class="user-page">
+
+  <!-- =========================================================
+       HEADER NAVIGASI PELANGGAN
+       CSS: gaya/dashboard_user.css baris 17 (.studio-header) & 26 (.header-inner)
+       JS : logika/dashboard_user.js (UserDashboardLogic)
+  ========================================================== -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <!-- CSS: gaya/dashboard_user.css baris 37 (.brand), 45 (.brand-mark), 58 (.brand-name), 65 (.brand-tag) -->
+      <a href="dashboard_user.html" class="brand">
+        <div class="brand-mark">HP</div>
+        <div>
+          <span class="brand-name">Happy Photo Booth</span>
+          <span class="brand-tag">Self-Photo Frame Studio</span>
+        </div>
+      </a>
+
+      <!-- CSS: gaya/dashboard_user.css baris 74 (.nav-tabs), 83 (.tab-btn), 106 (.tab-count) | JS: logika/dashboard_user.js baris 120-121 -->
+      <nav class="nav-tabs" aria-label="Menu Studio Pelanggan">
+        <button type="button" id="tab-katalog" class="tab-btn active">Katalog Bingkai</button>
+        <button type="button" id="tab-pesanan" class="tab-btn">
+          Pesanan Saya <span id="badge-jumlah-pesanan" class="tab-count">0</span>
+        </button>
+      </nav>
+
+      <!-- CSS: gaya/dashboard_user.css baris 120 (.user-actions), 126 (.user-chip), 136 (.btn-outline) | JS: logika/dashboard_user.js baris 97 & 113 -->
+      <div class="user-actions">
+        <span id="user-badge-nama" class="user-chip">Memuat akun...</span>
+        <button type="button" id="btn-logout" class="btn-outline">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CSS: gaya/dashboard_user.css baris 160 (.container) -->
+  <main class="container">
+
+    <!-- =========================================================
+         VIEW 1: KATALOG BINGKAI & PANEL PILIH SESI
+         JS: logika/dashboard_user.js baris 46 & 599 (gantiTab)
+    ========================================================== -->
+    <section id="view-katalog">
+      <!-- CSS: gaya/dashboard_user.css baris 166 (.hero-bar), 177 (.hero-title), 190 (.hero-sub), 196 (.toolbar) -->
+      <div class="hero-bar">
+        <div>
+          <h1 class="hero-title">Pilih <em>bingkai</em> untuk sesi fotomu</h1>
+          <p class="hero-sub">Jelajahi tema frame studio, uji pratinjau layout, dan simpan pilihan cetakmu.</p>
+        </div>
+
+        <div class="toolbar">
+          <!-- CSS: gaya/dashboard_user.css baris 203 (.search-box) & 216 (.field-input) | JS: logika/dashboard_user.js baris 125 -->
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="input-cari-user" class="field-input" placeholder="Cari nama bingkai..." />
+          </div>
+
+          <!-- CSS: gaya/dashboard_user.css baris 216 (.field-select) | JS: logika/dashboard_user.js baris 131 -->
+          <select id="filter-layout" class="field-select" aria-label="Filter layout bingkai">
+            <option value="semua">Semua Layout</option>
+            <option value="Strip 3 Foto">Strip 3 Foto</option>
+            <option value="Strip 2 Foto">Strip 2 Foto</option>
+            <option value="Grid 4 Foto">Grid 4 Foto</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CSS: gaya/dashboard_user.css baris 238 (.category-strip) & 246 (.cat-pill) | JS: logika/dashboard_user.js baris 260 -> `public.kategori` -->
+      <div id="container-kategori-user" class="category-strip"></div>
+
+      <!-- CSS: gaya/dashboard_user.css baris 271 (.catalog-layout: grid 2 kolom katalog + panel kanan) -->
+      <div class="catalog-layout">
+        <!-- CSS: gaya/dashboard_user.css baris 278 (.frames-grid) | JS: logika/dashboard_user.js baris 283 -> `public.bingkai` -->
+        <div id="container-bingkai-user" class="frames-grid"></div>
+
+        <!-- PANEL KANAN -> CSS: gaya/dashboard_user.css baris 452 (.studio-panel) | JS: logika/dashboard_user.js baris 351 -> `public.pesanan_booth` -->
+        <aside class="studio-panel">
+          <p class="panel-kicker">Pratinjau Studio</p>
+          <h2 class="panel-heading">Konfigurasi Sesi Foto</h2>
+
+          <!-- CSS: gaya/dashboard_user.css baris 478 (.preview-box), 493 (.preview-photo-bg), 503 (.preview-frame-fg), 344 (.wireframe-wrap) -->
+          <div id="preview-box" class="preview-box">
+            <img id="preview-foto-bg" class="preview-photo-bg" src="" alt="Foto uji" />
+            <img id="preview-bingkai-fg" class="preview-frame-fg" src="" alt="Bingkai terpilih" />
+            <div id="preview-wireframe" class="wireframe-wrap"></div>
+          </div>
+
+          <!-- CSS: gaya/dashboard_user.css baris 575 (.upload-test-row) & 592 (.btn-reset-foto) | JS: logika/dashboard_user.js baris 140-145 -->
+          <div class="upload-test-row">
+            <label for="input-foto-uji" class="upload-test-label">Coba masukkan foto di belakang frame</label>
+            <input type="file" id="input-foto-uji" accept="image/*" style="display:none;" />
+            <button type="button" id="btn-reset-foto" class="btn-reset-foto">Hapus foto uji</button>
+          </div>
+
+          <!-- CSS: gaya/dashboard_user.css baris 512 (.selected-summary) | JS: logika/dashboard_user.js baris 374-375 -->
+          <div class="selected-summary">
+            <h4 id="terpilih-nama">Pilih salah satu bingkai</h4>
+            <p id="terpilih-info">Klik kartu bingkai di sebelah kiri untuk melihat detail &amp; harga.</p>
+          </div>
+
+          <!-- CSS: gaya/dashboard_user.css baris 523 (.booking-form) | JS: logika/dashboard_user.js baris 148 & 426 -> INSERT `public.pesanan_booth` -->
+          <form id="form-pesan" class="booking-form">
+            <div>
+              <label for="input-nama-sesi" class="form-label">Nama Sesi / Judul</label>
+              <!-- CSS: gaya/dashboard_user.css baris 216 (.field-input) | JS: logika/dashboard_user.js baris 437 -> `pesanan_booth.nama_sesi` -->
+              <input type="text" id="input-nama-sesi" class="field-input" style="width:100%;" placeholder="Contoh: Sesi Wisuda Bareng" required />
+            </div>
+
+            <!-- CSS: gaya/dashboard_user.css baris 537 (.row-2) & 544 (.total-box) -->
+            <div class="row-2">
+              <div>
+                <label for="input-jumlah-cetak" class="form-label">Jumlah Cetak</label>
+                <!-- JS: logika/dashboard_user.js baris 137 & 438 -> `pesanan_booth.jumlah_cetak` -->
+                <input type="number" id="input-jumlah-cetak" class="field-input" style="width:100%;" value="1" min="1" max="20" required />
+              </div>
+              <div class="total-box">
+                <span>Estimasi</span>
+                <!-- JS: logika/dashboard_user.js baris 384 (hitungEstimasi) -->
+                <strong id="total-estimasi">Rp 0</strong>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-catatan" class="form-label">Catatan (Opsional)</label>
+              <!-- CSS: gaya/dashboard_user.css baris 216 (.field-textarea) | JS: logika/dashboard_user.js baris 439 -> `pesanan_booth.catatan` -->
+              <textarea id="input-catatan" class="field-textarea" style="width:100%; min-height:66px; resize:vertical;" placeholder="Contoh: Potong strip, kertas matte"></textarea>
+            </div>
+
+            <!-- CSS: gaya/dashboard_user.css baris 557 (body.user-page .btn-primary) | JS: logika/dashboard_user.js baris 426 -->
+            <button type="submit" id="btn-simpan-pesanan" class="btn-primary" disabled>
+              Simpan Pilihan Sesi
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: PESANAN SAYA (CRUD RIWAYAT DARI `public.pesanan_booth`)
+         JS: logika/dashboard_user.js baris 47 & 482 (renderPesanan)
+    ========================================================== -->
+    <section id="view-pesanan" style="display:none;">
+      <div class="hero-bar">
+        <div>
+          <h1 class="hero-title">Riwayat <em>sesi fotomu</em></h1>
+          <p class="hero-sub">Kelola daftar pilihan bingkai yang sudah kamu simpan ke studio.</p>
+        </div>
+        <!-- CSS: gaya/dashboard_user.css baris 136 (.btn-outline) | JS: logika/dashboard_user.js baris 122 -->
+        <button type="button" id="btn-ke-katalog" class="btn-outline">+ Pilih Bingkai Lagi</button>
+      </div>
+
+      <!-- CSS: gaya/dashboard_user.css baris 606 (.orders-grid) | JS: logika/dashboard_user.js baris 482 -->
+      <div id="container-pesanan-user" class="orders-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- TEMPLATE CARD KATALOG BINGKAI -> CSS: gaya/dashboard_user.css baris 284-447 (.frame-card, .frame-stage, .wireframe-wrap, .btn-select-frame) | JS: logika/dashboard_user.js baris 305 -->
+  <template id="template-card-user">
+    <article class="frame-card">
+      <div class="frame-stage">
+        <span class="frame-cat-tag js-kategori"></span>
+        <img class="js-gambar" src="" alt="Bingkai PNG" style="display:none;" />
+        <div class="js-wireframe wireframe-wrap"></div>
+      </div>
+      <div class="frame-title js-nama"></div>
+      <div class="frame-meta">
+        <span class="js-layout"></span>
+        <span class="frame-price js-harga"></span>
+      </div>
+      <button type="button" class="btn-select-frame js-btn-pilih">Pilih Bingkai</button>
+    </article>
+  </template>
+
+  <!-- TEMPLATE CARD PESANAN SAYA -> CSS: gaya/dashboard_user.css baris 612-669 (.order-card, .status-badge, .order-meta, .order-actions) | JS: logika/dashboard_user.js baris 502 -->
+  <template id="template-card-pesanan">
+    <article class="order-card">
+      <div class="order-top">
+        <div>
+          <h3 class="frame-title js-sesi-nama"></h3>
+          <p style="font-size:12.5px; color:var(--brown-muted); margin-top:2px;" class="js-sesi-bingkai"></p>
+        </div>
+        <span class="status-badge js-sesi-status">Tersimpan</span>
+      </div>
+      <div class="order-meta">
+        <div class="js-sesi-jumlah"></div>
+        <div class="js-sesi-total" style="font-weight:700; color:var(--brown-dark);"></div>
+        <div class="js-sesi-catatan"></div>
+      </div>
+      <div class="order-actions">
+        <button type="button" class="btn-outline js-btn-ubah-pesanan" style="flex:1; justify-content:center;">Ubah</button>
+        <button type="button" class="btn-danger-soft js-btn-hapus-pesanan">Hapus</button>
+      </div>
+    </article>
+  </template>
+
+  <!-- MODAL EDIT PESANAN -> CSS: gaya/dashboard_user.css baris 672 (.modal-overlay) & 684 (.modal-card) | JS: logika/dashboard_user.js baris 525-570 -->
+  <div id="modal-edit-pesanan" class="modal-overlay">
+    <div class="modal-card">
+      <h3 style="font-family:'Instrument Serif', serif; font-size:24px; font-weight:400; margin-bottom:4px;">Ubah Detail Sesi</h3>
+      <p style="font-size:13px; color:var(--brown-muted); margin-bottom:16px;" id="edit-pesanan-sub">Perbarui nama sesi atau jumlah cetak.</p>
+
+      <form id="form-edit-pesanan" class="booking-form">
+        <input type="hidden" id="edit-pesanan-id" />
+        <input type="hidden" id="edit-pesanan-harga-satuan" />
+        <div>
+          <label for="edit-nama-sesi" class="form-label">Nama Sesi</label>
+          <input type="text" id="edit-nama-sesi" class="field-input" style="width:100%;" required />
+        </div>
+        <div>
+          <label for="edit-jumlah-cetak" class="form-label">Jumlah Cetak</label>
+          <input type="number" id="edit-jumlah-cetak" class="field-input" style="width:100%;" min="1" max="20" required />
+        </div>
+        <div>
+          <label for="edit-catatan" class="form-label">Catatan</label>
+          <textarea id="edit-catatan" class="field-textarea" style="width:100%; min-height:68px; resize:vertical;"></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:4px;">
+          <button type="button" id="btn-batal-edit-pesanan" class="btn-outline" style="flex:1; justify-content:center;">Batal</button>
+          <button type="submit" class="btn-primary" style="flex:1.2;">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Penghubung CDN Supabase + Koneksi Terpusat (supabaseClient.js) + Logika OOP (dashboard_user.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../logika/supabaseClient.js"></script>
+  <script src="../logika/dashboard_user.js"></script>
+</body>
+</html>

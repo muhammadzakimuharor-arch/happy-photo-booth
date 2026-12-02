@@ -1,0 +1,714 @@
+/* =====================================================================
+   GAYA KHUSUS STUDIO PELANGGAN / USER (gaya/dashboard_user.css)
+   Dipakai oleh: tampilan/dashboard_user.html (bersama gaya/tema.css)
+====================================================================== */
+body.user-page { /* -> tampilan/dashboard_user.html baris 16 */
+  display: block;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(circle at 85% 0%, rgba(248, 190, 215, 0.35), transparent 42%);
+  color: var(--brown-dark);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   HEADER NAVIGASI STUDIO
+========================================================== */
+.studio-header { /* -> tampilan/dashboard_user.html baris 23 */
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 235, 218, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner { /* -> tampilan/dashboard_user.html baris 24 */
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.studio-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--brown-dark);
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--brown-warm);
+  color: var(--bg-cream);
+  display: grid;
+  place-items: center;
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.brand-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  display: block;
+  font-size: 11px;
+  color: var(--brown-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav-tabs { /* -> tampilan/dashboard_user.html baris 35 */
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--brown-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tab-btn:hover { color: var(--brown-dark); }
+
+.tab-btn.active {
+  background: var(--brown-warm);
+  color: var(--bg-cream);
+}
+
+.tab-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(248, 190, 215, 0.55);
+  color: var(--brown-dark);
+}
+
+.tab-btn.active .tab-count {
+  background: rgba(251, 235, 218, 0.25);
+  color: var(--bg-cream);
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-chip {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown-dark);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--brown-dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--pink-soft);
+  border-color: var(--brown-warm);
+}
+
+/* =========================================================
+   KONTEN UTAMA & WORKSPACE
+========================================================== */
+.container { /* -> tampilan/dashboard_user.html baris 51 */
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+
+.hero-bar { /* -> tampilan/dashboard_user.html baris 59 & 160 */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--brown-warm);
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--brown-muted);
+  margin-top: 6px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  color: var(--brown-muted);
+  pointer-events: none;
+}
+
+.field-input, .field-select, .field-textarea {
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--brown-dark);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box .field-input {
+  padding-left: 36px;
+  width: 230px;
+}
+
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--mauve);
+  box-shadow: 0 0 0 3px rgba(248, 190, 215, 0.45);
+}
+
+.category-strip { /* -> tampilan/dashboard_user.html baris 86 (#container-kategori-user) */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.cat-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--brown-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cat-pill:hover {
+  border-color: var(--mauve);
+  color: var(--brown-dark);
+}
+
+.cat-pill.active {
+  background: var(--pink-soft);
+  border-color: var(--mauve);
+  color: var(--brown-dark);
+}
+
+/* Layout 2 Kolom Workspace Katalog */
+.catalog-layout { /* -> tampilan/dashboard_user.html baris 89 */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 26px;
+  align-items: start;
+}
+
+.frames-grid { /* -> tampilan/dashboard_user.html baris 91 (#container-bingkai-user) */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 18px;
+}
+
+.frame-card { /* -> tampilan/dashboard_user.html baris 177 (template card katalog) */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.frame-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mauve);
+  box-shadow: var(--shadow-md);
+}
+
+.frame-card.selected {
+  border-color: var(--brown-warm);
+  box-shadow: 0 0 0 2px rgba(192, 146, 173, 0.45);
+  background: #FFFFFF;
+}
+
+.frame-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: var(--surface-blush);
+  border: 1px solid rgba(192, 146, 173, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.frame-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.frame-cat-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid var(--border);
+  color: var(--brown-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+/* Wireframe Mini Photo Strip saat PNG belum diupload admin */
+.wireframe-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.strip-mockup {
+  width: 66%;
+  height: 92%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--mauve);
+  border-radius: 8px;
+  padding: 8px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 6px 14px rgba(74, 55, 40, 0.08);
+}
+
+#preview-box .strip-mockup {
+  width: 46%;
+  height: 96%;
+}
+
+#preview-box .strip-mockup.is-grid {
+  width: 68%;
+}
+
+#preview-box.has-test-photo .strip-slot {
+  background: rgba(255, 253, 249, 0.2);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.strip-mockup.is-grid {
+  width: 82%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: 6px;
+  padding: 9px;
+}
+
+.strip-slot {
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--bg-cream), rgba(248, 190, 215, 0.45));
+  border: 1px dashed rgba(146, 116, 91, 0.28);
+}
+
+.strip-caption {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  text-align: center;
+  margin-top: 2px;
+  grid-column: 1 / -1;
+}
+
+.frame-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.frame-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--brown-muted);
+}
+
+.frame-price {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--brown-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-select-frame {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-cream);
+  color: var(--brown-dark);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.frame-card.selected .btn-select-frame {
+  background: var(--brown-warm);
+  border-color: var(--brown-warm);
+  color: var(--bg-cream);
+}
+
+/* =========================================================
+   PANEL STUDIO KANAN (PRATINJAU & SIMPAN PILIHAN SESI)
+========================================================== */
+.studio-panel { /* -> tampilan/dashboard_user.html baris 94 */
+  position: sticky;
+  top: 86px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.panel-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brown-warm);
+  margin-bottom: 4px;
+}
+
+.panel-heading {
+  font-family: 'Instrument Serif', serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.preview-box { /* -> tampilan/dashboard_user.html baris 99 (#preview-box) */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: var(--surface-blush);
+  border: 1px solid rgba(192, 146, 173, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.preview-photo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  display: none;
+}
+
+.preview-frame-fg {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+.selected-summary {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.selected-summary h4 { font-size: 14.5px; font-weight: 700; }
+.selected-summary p { font-size: 12.5px; color: var(--brown-muted); margin-top: 2px; }
+
+.booking-form { /* -> tampilan/dashboard_user.html baris 119 (#form-pesan) & baris 220 (#form-edit-pesanan) */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--brown-dark);
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+  align-items: end;
+}
+
+.total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--surface-blush);
+  border: 1px solid rgba(192, 146, 173, 0.35);
+}
+
+.total-box span { font-size: 12.5px; font-weight: 600; color: var(--brown-muted); }
+.total-box strong { font-size: 16px; font-weight: 800; color: var(--brown-dark); font-variant-numeric: tabular-nums; }
+
+body.user-page .btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background: var(--gradient-btn);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+body.user-page .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+body.user-page .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+.upload-test-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.upload-test-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brown-warm);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-reset-foto {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #9E2A43;
+  cursor: pointer;
+  display: none;
+}
+
+/* =========================================================
+   VIEW PESANAN SAYA (RIWAYAT PILIHAN BINGKAI)
+========================================================== */
+.orders-grid { /* -> tampilan/dashboard_user.html baris 170 (#container-pesanan-user) */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.order-card { /* -> tampilan/dashboard_user.html baris 194 (template card pesanan) */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: var(--brown-dark);
+  white-space: nowrap;
+}
+
+.order-meta {
+  font-size: 13px;
+  color: var(--brown-muted);
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.order-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+body.user-page .btn-danger-soft {
+  flex: 1;
+  border: 1px solid rgba(158, 42, 67, 0.22);
+  background: #FFF0F3;
+  color: #9E2A43;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+body.user-page .btn-danger-soft:hover { background: #FFE0E6; }
+
+/* Modal Edit Pesanan */
+.modal-overlay { /* -> tampilan/dashboard_user.html baris 215 (#modal-edit-pesanan) */
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 55, 40, 0.42);
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 99;
+}
+
+.modal-card { /* -> tampilan/dashboard_user.html baris 216 */
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 20px;
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--brown-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .catalog-layout { grid-template-columns: 1fr; }
+  .studio-panel { position: static; }
+}
+
+@media (max-width: 640px) {
+  .header-inner { padding: 12px 16px; }
+  .container { padding: 20px 16px 40px; }
+  .search-box .field-input { width: 100%; }
+}

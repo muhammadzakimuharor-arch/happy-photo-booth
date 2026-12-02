@@ -3,168 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — Happy Photo Booth Studio</title>
+  <title>Login &amp; Register — Happy Photo Booth Studio</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg-cream: #FBEBDA;
-      --pink-soft: #F8BED7;
-      --mauve: #C092AD;
-      --brown-warm: #92745B;
-      --brown-dark: #4A3728;
-      --gradient-ai: linear-gradient(135deg, #F8BED7 0%, #ffc4ed 100%);
-      --border-soft: rgba(192, 146, 173, 0.3);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(248, 190, 215, 0.55), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(192, 146, 173, 0.35), transparent 40%),
-        var(--bg-cream);
-      color: var(--brown-dark);
-    }
-
-    .login-wrapper {
-      width: 100%;
-      max-width: 860px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-soft);
-      border-radius: 28px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      box-shadow: 0 20px 50px rgba(146, 116, 91, 0.14);
-    }
-
-    .login-banner {
-      background: var(--gradient-ai);
-      padding: 46px 38px;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .badge-ai {
-      display: inline-block;
-      width: fit-content;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 0, 0, 0.24);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .login-banner h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin: 18px 0 12px; }
-    .login-banner p { font-size: 14px; opacity: 0.92; line-height: 1.6; }
-
-    .login-form-area {
-      padding: 48px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .login-form-area h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
-    .login-form-area .subtitle { font-size: 13px; color: var(--brown-warm); margin-bottom: 28px; }
-
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .form-group input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      background: #FFFDFC;
-      font-size: 14px;
-      color: var(--brown-dark);
-      outline: none;
-      transition: 0.2s;
-    }
-    .form-group input:focus {
-      border-color: var(--mauve);
-      box-shadow: 0 0 0 3px rgba(248, 190, 215, 0.45);
-    }
-
-    .btn-login {
-      width: 100%;
-      padding: 13px;
-      margin-top: 8px;
-      border: none;
-      border-radius: 14px;
-      background: var(--gradient-ai);
-      color: white;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(192, 146, 173, 0.4);
-      transition: 0.2s;
-    }
-    .btn-login:hover { transform: translateY(-2px); filter: brightness(1.04); }
-
-    .error-msg {
-      display: none;
-      margin-bottom: 14px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: #FFF0F3;
-      color: #B4435C;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    @media (max-width: 720px) {
-      .login-wrapper { grid-template-columns: 1fr; }
-      .login-banner { padding: 30px; }
-    }
-  </style>
+  <!-- CSS: gaya/tema.css (palet warna :root baris 6-30) & gaya/login.css (layout auth sliding) -->
+  <link rel="stylesheet" href="../gaya/tema.css" />
+  <link rel="stylesheet" href="../gaya/login.css" />
 </head>
-<body>
-  <div class="login-wrapper">
-    <!-- Panel Kiri -->
-    <div class="login-banner">
-      <span class="badge-ai">✦ AI Creative Studio</span>
-      <div>
-        <h1>Happy Photo Booth</h1>
-        <h4>Sistem manajemen kategori & koleksi bingkai PNG transparan dengan alur kerja modern.</h4>
-      </div>
-      <small style="opacity: 0.85;">Admin Portal v1.0</small>
+<!-- CSS: gaya/login.css baris 5 (body.auth-page) -->
+<body class="auth-page">
+  <!-- =========================================================
+       KARTU AUTH SLIDING (LOGIN DI KANAN, REGISTER DI KIRI)
+       CSS: gaya/login.css baris 21 (.login-wrapper) & baris 63-75 (.is-register)
+       JS : logika/login.js baris 189 (RegisterLogic.authWrapper)
+  ========================================================== -->
+  <div id="auth-wrapper" class="login-wrapper">
+
+    <!-- =========================================================
+         PANEL KIRI: FORM REGISTER AKUN PELANGGAN (USER)
+         CSS: gaya/login.css baris 34 (.form-panel) & baris 54 (.register-panel)
+         JS : logika/login.js baris 184-363 (RegisterLogic) -> INSERT ke `public.pengguna`
+    ========================================================== -->
+    <div class="form-panel register-panel">
+      <h2>Buat Akun Baru</h2>
+      <p class="subtitle">Daftar sebagai pelanggan untuk memilih &amp; menyimpan bingkai.</p>
+
+      <!-- CSS: gaya/login.css baris 220 (.error-msg) | JS: logika/login.js baris 349 (tampilkanPesan) -->
+      <div id="reg-pesan" class="error-msg"></div>
+
+      <!-- Form Register -> JS: logika/login.js baris 227 (pasangEvent) -> prosesRegister() -->
+      <form id="form-register">
+        <!-- CSS: gaya/login.css baris 150-172 (.form-group, .register-panel .form-group, input) -->
+        <div class="form-group">
+          <label for="reg-nama">Nama Lengkap</label>
+          <!-- JS: logika/login.js baris 198, 256 -> kolom `pengguna.nama_lengkap` -->
+          <input type="text" id="reg-nama" placeholder="Contoh: Nadia Putri" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <!-- JS: logika/login.js baris 199, 257 -> kolom `pengguna.username` -->
+          <input type="text" id="reg-username" placeholder="Minimal 3 karakter, tanpa spasi" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <!-- JS: logika/login.js baris 200, 258 -> kolom `pengguna.password` -->
+          <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-konfirmasi">Konfirmasi Password</label>
+          <!-- JS: logika/login.js baris 201, 259 -> validasi kecocokan password -->
+          <input type="password" id="reg-konfirmasi" placeholder="Ulangi password" required />
+        </div>
+
+        <!-- CSS: gaya/login.css baris 174 (.btn-login) | JS: logika/login.js baris 254 (prosesRegister) -->
+        <button type="submit" id="btn-submit-register" class="btn-login">Daftar sebagai Pelanggan →</button>
+
+        <!-- CSS: gaya/login.css baris 191 (.register-prompt) & 203 (.btn-register-small) | JS: logika/login.js baris 222 -->
+        <div class="register-prompt">
+          <span>Sudah punya akun?</span>
+          <button type="button" id="btn-kembali-login" class="btn-register-small">← Masuk (Login)</button>
+        </div>
+      </form>
     </div>
 
-    <!-- Panel Kanan (Form) -->
-    <div class="login-form-area">
-      <h2>Selamat Datang 👋</h2>
-      <p class="subtitle">Masuk pakai akun admin untuk mengelola bingkai.</p>
+    <!-- =========================================================
+         PANEL KANAN: FORM LOGIN ADMIN & USER (TAMPIL DEFAULT)
+         CSS: gaya/login.css baris 34 (.form-panel) & baris 46 (.login-panel)
+         JS : logika/login.js baris 13-165 (LoginLogic) -> cek `public.admin` lalu `public.pengguna`
+    ========================================================== -->
+    <div class="form-panel login-panel">
+      <h2>Selamat Datang</h2>
+      <p class="subtitle">Masuk dengan akun admin atau pelanggan studio.</p>
 
+      <!-- CSS: gaya/login.css baris 220 (.error-msg) & 232 (.success-msg) | JS: logika/login.js baris 148-164 -->
       <div id="pesan-error" class="error-msg"></div>
+      <div id="pesan-sukses" class="success-msg"></div>
 
+      <!-- Form Login -> JS: logika/login.js baris 22 (formLogin) & 36 (pasangEvent) -->
       <form id="form-login">
         <div class="form-group">
           <label for="username">Username</label>
-          <input type="text" id="username" placeholder="Contoh: admin" required />
+          <!-- CSS: gaya/login.css baris 153 (input) | JS: logika/login.js baris 23, 49 -> cek `admin`/`pengguna` -->
+          <input type="text" id="username" placeholder="Admin: admin · User: user" required />
         </div>
 
         <div class="form-group">
           <label for="password">Password</label>
+          <!-- CSS: gaya/login.css baris 153 (input) | JS: logika/login.js baris 24, 50 -> cek `admin`/`pengguna` -->
           <input type="password" id="password" placeholder="Masukkan password" required />
         </div>
 
-        <button type="submit" class="btn-login">Masuk ke Dashboard →</button>
+        <!-- CSS: gaya/login.css baris 174 (.btn-login) | JS: logika/login.js baris 36, 47 (prosesLogin) -->
+        <button type="submit" class="btn-login">Masuk ke Studio →</button>
+
+        <!-- CSS: gaya/login.css baris 191 (.register-prompt) & 203 (.btn-register-small) | JS: logika/login.js baris 217 -->
+        <div class="register-prompt">
+          <span>Belum punya akun pelanggan?</span>
+          <button type="button" id="btn-buka-register" class="btn-register-small">Daftar (Register)</button>
+        </div>
       </form>
     </div>
+
+    <!-- =========================================================
+         PANEL BANNER OVERLAY (BERGESER KIRI <-> KANAN DENGAN ANIMASI)
+         CSS: gaya/login.css baris 78 (.banner-overlay), 91 (.is-register), 95 (.banner-content),
+              106-128 (.banner-for-login & .banner-for-register), 130 (.badge-ai)
+    ========================================================== -->
+    <div class="banner-overlay">
+      <div class="banner-content banner-for-login">
+        <span class="badge-ai">Happy Photo Booth · Studio</span>
+        <div>
+          <h1>Happy Photo Booth</h1>
+          <h4>Sistem manajemen bingkai PNG dan layanan pemilihan frame foto strip untuk studio modern.</h4>
+        </div>
+        <small>Portal Admin &amp; Pelanggan</small>
+      </div>
+
+      <div class="banner-content banner-for-register">
+        <span class="badge-ai">Registrasi Pelanggan</span>
+        <div>
+          <h1>Simpan Bingkai Favoritmu</h1>
+          <h4>Buat akun pelanggan untuk memilih tema bingkai, pratinjau layout strip, dan mencatat sesi fotomu.</h4>
+        </div>
+        <small>Akun Pelanggan Studio</small>
+      </div>
+    </div>
+
   </div>
 
-  <!-- Hubungkan ke file logika khusus login -->
+  <!-- Penghubung CDN Supabase + Koneksi Terpusat (supabaseClient.js) + Logika OOP (login.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../logika/supabaseClient.js"></script>
   <script src="../logika/login.js"></script>
 </body>
 </html>
