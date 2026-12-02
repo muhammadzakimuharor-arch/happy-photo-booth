@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Kategori — Happy Photo Booth Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. PALET WARNA & VARIABEL TEMA
+    ========================================================== */
+    :root {
+      --bg-cream: #FBEBDA;
+      --pink-soft: #F8BED7;
+      --mauve: #C092AD;
+      --brown-warm: #92745B;
+      --brown-dark: #4A3728;
+      --white: #FFFFFF;
+      --pink-tint: #FFF5F9;
+      --border-soft: rgba(192, 146, 173, 0.28);
+      --gradient-ai: linear-gradient(135deg, #F8BED7 0%, #C092AD 100%);
+      --shadow-card: 0 10px 30px rgba(146, 116, 91, 0.08);
+      --shadow-hover: 0 16px 36px rgba(192, 146, 173, 0.24);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(248, 190, 215, 0.45), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(192, 146, 173, 0.30), transparent 40%),
+        var(--bg-cream);
+      color: var(--brown-dark);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* =========================================================
+       2. TEMPLATE KOMPONEN REUSABLE (.card, .btn, .badge)
+    ========================================================== */
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--pink-soft);
+    }
+
+    /* Card Khusus Kategori */
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .category-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFF0F6, #F8BED7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .category-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+
+    .category-desc {
+      font-size: 13px;
+      color: var(--brown-warm);
+      line-height: 1.5;
+    }
+
+    .category-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* Badge & Pill */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-pink {
+      background: #FDE7F1;
+      color: #8A4D70;
+    }
+
+    .badge-ai {
+      background: var(--gradient-ai);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(192, 146, 173, 0.35);
+    }
+
+    /* Tombol */
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--gradient-ai);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(192, 146, 173, 0.38);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-soft {
+      background: var(--pink-tint);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-soft);
+      flex: 1;
+    }
+
+    .btn-soft:hover {
+      background: var(--pink-soft);
+    }
+
+    .btn-danger-soft {
+      background: #FFF0F0;
+      color: #B4435C;
+      border: 1px solid rgba(180, 67, 92, 0.18);
+      flex: 1;
+    }
+
+    .btn-danger-soft:hover {
+      background: #FFDCE3;
+    }
+
+    /* =========================================================
+       3. LAYOUT SIDEBAR & KONTEN
+    ========================================================== */
+    .sidebar {
+      width: 260px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-soft);
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--gradient-ai);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 8px 18px rgba(192, 146, 173, 0.4);
+    }
+
+    .brand-text h1 { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .brand-text span { font-size: 11px; color: var(--brown-warm); font-weight: 600; }
+
+    .nav-menu {
+      list-style: none;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item a {
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brown-warm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+      background: var(--pink-tint);
+      color: var(--brown-dark);
+    }
+
+    .nav-item.active a {
+      background: var(--gradient-ai);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(192, 146, 173, 0.35);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 28px 34px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .topbar-title h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+    .topbar-title p { font-size: 14px; color: var(--brown-warm); margin-top: 4px; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .input-field {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      font-size: 13px;
+      color: var(--brown-dark);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--mauve);
+      box-shadow: 0 0 0 3px rgba(248, 190, 215, 0.45);
+    }
+
+    /* Ringkasan Atas */
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label { font-size: 13px; font-weight: 600; color: var(--brown-warm); margin-bottom: 6px; }
+    .stat-value { font-size: 28px; font-weight: 800; color: var(--brown-dark); }
+
+    /* Grid Daftar Kategori */
+    .grid-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { display: none; }
+      .main-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       SIDEBAR NAVIGASI
+  ========================================================== -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">HP</div>
+        <div class="brand-text">
+          <h1>Happy Booth</h1>
+          <span>AI Photo Studio Admin</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="dashboard.html">✨ Dashboard</a></li>
+        <li class="nav-item active"><a href="kategori.html">🏷️ Kelola Kategori</a></li>
+        <li class="nav-item"><a href="dashboard.html">🖼️ Kelola Bingkai</a></li>
+      </ul>
+    </div>
+
+    <button id="btn-logout" class="btn btn-soft" style="width: 100%;">
+      Keluar (Logout)
+    </button>
+  </aside>
+
+  <!-- =========================================================
+       KONTEN UTAMA KELOLA KATEGORI
+  ========================================================== -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="badge badge-ai" style="margin-bottom: 8px;">✦ Master Data Kategori</span>
+        <h2>Kelola Kategori Bingkai</h2>
+        <p>Tambah, ubah, dan kelompokkan tema bingkai Happy Photo Booth.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <input type="text" id="input-cari-kategori" class="input-field" style="width: 240px;" placeholder="Cari nama kategori..." />
+        <button id="btn-tambah-kategori" class="btn btn-primary">+ Tambah Kategori</button>
+      </div>
+    </header>
+
+    <!-- Kartu Ringkasan -->
+    <section class="grid-stats">
+      <div class="card stat-card">
+        <div>
+          <div class="stat-label">Total Kategori Terdaftar</div>
+          <div class="stat-value" id="stat-total-kategori">0</div>
+        </div>
+        <div class="category-icon">🏷️</div>
+      </div>
+
+      <div class="card stat-card">
+        <div>
+          <div class="stat-label">Total Bingkai Terhubung</div>
+          <div class="stat-value" id="stat-total-bingkai">0</div>
+        </div>
+        <div class="category-icon">🖼️</div>
+      </div>
+    </section>
+
+    <!-- Kontainer Card Kategori -->
+    <section class="grid-categories" id="container-list-kategori"></section>
+  </main>
+
+  <!-- =========================================================
+       TEMPLATE CARD KATEGORI (Di-clone otomatis oleh kategori.js)
+  ========================================================== -->
+  <template id="template-card-kategori">
+    <div class="card category-card">
+      <div>
+        <div class="category-header">
+          <div class="category-icon js-ikon">🏷️</div>
+          <span class="badge badge-pink js-jumlah-bingkai">0 Bingkai</span>
+        </div>
+        <div style="margin-top: 14px;">
+          <h3 class="category-title js-nama"></h3>
+          <p class="category-desc js-deskripsi"></p>
+        </div>
+      </div>
+
+      <div class="category-actions">
+        <button class="btn btn-soft js-btn-edit">Edit</button>
+        <button class="btn btn-danger-soft js-btn-hapus">Hapus</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- =========================================================
+       MODAL FORM TAMBAH / EDIT KATEGORI
+  ========================================================== -->
+  <div id="modal-kategori" style="display:none; position:fixed; inset:0; background:rgba(74,55,40,0.35); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px; z-index:99;">
+    <div class="card" style="width:100%; max-width:440px; background:#FFFFFF;">
+      <h3 id="modal-judul" style="margin-bottom:6px; font-size:18px;">Tambah Kategori Baru</h3>
+      <p style="font-size:13px; color:#92745B; margin-bottom:18px;">Kategori ini akan muncul otomatis di form tambah bingkai.</p>
+
+      <form id="form-kategori" style="display:flex; flex-direction:column; gap:14px;">
+        <input type="hidden" id="edit-id-kategori" />
+
+        <div>
+          <label style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Nama Kategori</label>
+          <input type="text" id="input-nama-kategori" class="input-field" style="width:100%;" placeholder="Contoh: Wedding & Engagement" required />
+        </div>
+
+        <div>
+          <label style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Pilih Ikon Kategori</label>
+          <select id="input-ikon-kategori" class="input-field" style="width:100%;">
+            <option value="🌸">🌸 Pastel / Estetik</option>
+            <option value="🦸">🦸 Anime & Comic</option>
+            <option value="🎞️">🎞️ Vintage & Retro</option>
+            <option value="🤍">🤍 Minimalist / Clean</option>
+            <option value="💍">💍 Wedding & Party</option>
+            <option value="🎓">🎓 Wisuda / Graduation</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Deskripsi Singkat</label>
+          <textarea id="input-deskripsi-kategori" class="input-field" style="width:100%; min-height:80px; resize:vertical;" placeholder="Jelaskan konsep bingkai dalam kategori ini..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="button" id="btn-batal-kategori" class="btn btn-soft">Batal</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Simpan Kategori</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hubungkan ke file logika kategori -->
+  <script src="../logika/kategori.js"></script>
+</body>
+</html>
